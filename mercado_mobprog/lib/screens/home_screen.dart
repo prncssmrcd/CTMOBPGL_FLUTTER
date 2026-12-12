@@ -4,6 +4,7 @@ import '../constants.dart';
 import '../widgets/custom_text.dart';
 import 'notification_screen.dart';
 import 'newsfeed_screen.dart';
+import 'profile_screen.dart';
 
 // The main screen: a Mercado Connect AppBar and a bottom navigation bar.
 // The selected destination is kept alive inside an IndexedStack.
@@ -22,7 +23,7 @@ class _HomeScreenState extends State<HomeScreen> {
   static const List<Widget> _pages = <Widget>[
     NewsFeedScreen(),
     NotificationScreen(),
-    _DestinationPlaceholder(icon: Icons.person_outline, label: 'Profile'),
+    ProfileScreen(),
     _DestinationPlaceholder(icon: Icons.menu, label: 'Menu'),
   ];
 

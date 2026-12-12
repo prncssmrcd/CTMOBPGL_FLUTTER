@@ -1,25 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
+import 'adaptive_image.dart';
 import 'custom_text.dart';
 
-// Reusable widget for one notification item.
-// Each notification displays the person's name, the post label,
-// and a short description of what happened.
+// Reusable information item for notifications and the Profile About tab.
+// It accepts either a local asset, a network image, or an icon fallback.
 
-class NotificationWidget extends StatelessWidget {
-  const NotificationWidget({
+class CustomInformation extends StatelessWidget {
+  const CustomInformation({
     super.key,
     required this.name,
     required this.post,
     required this.description,
-    this.avatarAsset,
+    this.imageAsset,
+    this.imageUrl,
+    this.icon,
   });
 
   final String name;
   final String post;
   final String description;
-  final String? avatarAsset;
+  final String? imageAsset;
+  final String? imageUrl;
+  final Widget? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -36,21 +40,28 @@ class NotificationWidget extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CircleAvatar(
-              radius: AppDimensions.notificationAvatar.r / 2,
-              backgroundColor: AppColors.primary,
-              backgroundImage: avatarAsset == null
-                  ? null
-                  : AssetImage(avatarAsset!),
-              child: avatarAsset == null
-                  ? CustomText(
-                      text: name.isEmpty
-                          ? '?'
-                          : name.substring(0, 1).toUpperCase(),
-                      color: AppColors.white,
-                      fontWeight: FontWeight.bold,
+            SizedBox(
+              width: AppDimensions.notificationAvatar.w,
+              height: AppDimensions.notificationAvatar.h,
+              child:
+                  (imageAsset?.trim().isNotEmpty ?? false) ||
+                      (imageUrl?.trim().isNotEmpty ?? false)
+                  ? ClipOval(
+                      child: AdaptiveImage(
+                        assetPath: imageAsset,
+                        networkUrl: imageUrl,
+                        fallbackIcon: Icons.info_outline,
+                      ),
                     )
-                  : null,
+                  : CircleAvatar(
+                      backgroundColor: AppColors.lightGrey,
+                      child:
+                          icon ??
+                          const Icon(
+                            Icons.info_outline,
+                            color: AppColors.primary,
+                          ),
+                    ),
             ),
             SizedBox(width: AppSpacing.md.w),
             Expanded(
@@ -72,7 +83,7 @@ class NotificationWidget extends StatelessWidget {
                   CustomText(
                     text: description,
                     fontSize: 13,
-                    color: AppColors.grey,
+                    color: AppColors.secondaryText,
                     height: 1.35,
                   ),
                 ],
@@ -81,8 +92,8 @@ class NotificationWidget extends StatelessWidget {
             Padding(
               padding: EdgeInsets.only(left: AppSpacing.sm.w),
               child: Icon(
-                Icons.notifications_none,
-                color: AppColors.secondary,
+                Icons.chevron_right,
+                color: AppColors.secondaryText,
                 size: 22.r,
               ),
             ),

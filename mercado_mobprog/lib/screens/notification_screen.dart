@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
-import '../widgets/notification.dart';
+import '../widgets/custom_info.dart';
 
 // The notifications screen stores notification data in a list and builds
-// one reusable NotificationWidget for every item.
+// one reusable CustomInformation widget for every item.
 
 class AppNotification {
   const AppNotification({
@@ -12,12 +12,14 @@ class AppNotification {
     required this.post,
     required this.description,
     this.avatarAsset,
+    this.avatarNetworkUrl,
   });
 
   final String name;
   final String post;
   final String description;
   final String? avatarAsset;
+  final String? avatarNetworkUrl;
 }
 
 class NotificationScreen extends StatelessWidget {
@@ -36,6 +38,7 @@ class NotificationScreen extends StatelessWidget {
       name: 'Miguel Santos',
       post: 'Post',
       description: 'Miguel shared a new study reminder.',
+      avatarNetworkUrl: 'https://picsum.photos/id/64/200/200',
     ),
     AppNotification(
       name: 'Andrea Cruz',
@@ -136,11 +139,13 @@ class NotificationScreen extends StatelessWidget {
       itemCount: _notifications.length,
       itemBuilder: (context, index) {
         final notification = _notifications[index];
-        return NotificationWidget(
+        return CustomInformation(
           name: notification.name,
           post: notification.post,
           description: notification.description,
-          avatarAsset: notification.avatarAsset,
+          imageAsset: notification.avatarAsset,
+          imageUrl: notification.avatarNetworkUrl,
+          icon: const Icon(Icons.notifications_none, color: AppColors.primary),
         );
       },
       separatorBuilder: (context, index) => SizedBox(height: AppSpacing.sm.h),

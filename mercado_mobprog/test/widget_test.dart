@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:mercado_mobprog/main.dart';
-import 'package:mercado_mobprog/widgets/newsfeed_card.dart';
-import 'package:mercado_mobprog/widgets/notification.dart';
+import 'package:mercado_mobprog/widgets/custom_info.dart';
+import 'package:mercado_mobprog/widgets/post_card.dart';
 
 void main() {
   testWidgets('Mercado Connect opens the feed and notifications', (
@@ -13,7 +13,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Mercado Connect'), findsOneWidget);
-    expect(find.byType(NewsFeedCard), findsWidgets);
+    expect(find.byType(PostCard), findsWidgets);
     expect(find.text('Princess Nicole Mercado'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.notifications));
@@ -26,7 +26,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.byType(NotificationWidget), findsWidgets);
+    expect(find.byType(CustomInformation), findsWidgets);
     expect(find.text('Sofiya Reyes'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.person));

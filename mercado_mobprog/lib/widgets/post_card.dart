@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
+import 'adaptive_image.dart';
 import 'custom_text.dart';
 
 // Reusable post component: avatar, author information, post text,
@@ -8,8 +9,8 @@ import 'custom_text.dart';
 // The card is intentionally data-driven so NewsFeedScreen can reuse it
 // for every post without duplicating the layout.
 
-class NewsFeedCard extends StatelessWidget {
-  const NewsFeedCard({
+class PostCard extends StatelessWidget {
+  const PostCard({
     super.key,
     required this.authorName,
     required this.date,
@@ -18,7 +19,9 @@ class NewsFeedCard extends StatelessWidget {
     this.comments = 42,
     this.shares = 5,
     this.avatarAsset,
+    this.avatarNetworkUrl,
     this.imageAsset,
+    this.imageUrl,
     required this.onLike,
   });
 
@@ -29,7 +32,9 @@ class NewsFeedCard extends StatelessWidget {
   final int comments;
   final int shares;
   final String? avatarAsset;
+  final String? avatarNetworkUrl;
   final String? imageAsset;
+  final String? imageUrl;
   final VoidCallback onLike;
 
   @override
@@ -55,31 +60,20 @@ class NewsFeedCard extends StatelessWidget {
               authorName: authorName,
               date: date,
               avatarAsset: avatarAsset,
+              avatarNetworkUrl: avatarNetworkUrl,
             ),
             SizedBox(height: AppSpacing.md.h),
             CustomText(text: text, height: 1.4),
             // The image area is conditional. Posts without imageAsset do not
             // create an image widget or leave an empty image-sized gap.
-            if (imageAsset != null) ...[
+            if (_hasPostImage) ...[
               SizedBox(height: AppSpacing.md.h),
-              ClipRRect(
+              AdaptiveImage(
+                assetPath: imageAsset,
+                networkUrl: imageUrl,
+                width: double.infinity,
+                height: AppDimensions.postImageHeight.h,
                 borderRadius: BorderRadius.circular(AppRadius.input.r),
-                child: Image.asset(
-                  imageAsset!,
-                  width: double.infinity,
-                  height: AppDimensions.postImageHeight.h,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    width: double.infinity,
-                    height: AppDimensions.postImageHeight.h,
-                    color: AppColors.lightGrey,
-                    alignment: Alignment.center,
-                    child: const CustomText(
-                      text: 'Post image placeholder',
-                      color: AppColors.secondaryText,
-                    ),
-                  ),
-                ),
               ),
             ],
             SizedBox(height: AppSpacing.md.h),
@@ -100,6 +94,10 @@ class NewsFeedCard extends StatelessWidget {
       ),
     );
   }
+
+  bool get _hasPostImage =>
+      (imageAsset?.trim().isNotEmpty ?? false) ||
+      (imageUrl?.trim().isNotEmpty ?? false);
 }
 
 class _PostHeader extends StatelessWidget {
@@ -107,11 +105,13 @@ class _PostHeader extends StatelessWidget {
     required this.authorName,
     required this.date,
     this.avatarAsset,
+    this.avatarNetworkUrl,
   });
 
   final String authorName;
   final String date;
   final String? avatarAsset;
+  final String? avatarNetworkUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -119,15 +119,16 @@ class _PostHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Enhancement: use the author's profile image when available.
-        CircleAvatar(
-          radius: AppDimensions.avatar.r / 2,
-          backgroundColor: AppColors.lightGrey,
-          backgroundImage: avatarAsset == null
-              ? null
-              : AssetImage(avatarAsset!),
-          child: avatarAsset == null
-              ? const Icon(Icons.person, color: AppColors.secondaryText)
-              : null,
+        SizedBox(
+          width: AppDimensions.avatar.w,
+          height: AppDimensions.avatar.h,
+          child: ClipOval(
+            child: AdaptiveImage(
+              assetPath: avatarAsset,
+              networkUrl: avatarNetworkUrl,
+              fallbackIcon: Icons.person,
+            ),
+          ),
         ),
         SizedBox(width: AppSpacing.md.w),
         Expanded(

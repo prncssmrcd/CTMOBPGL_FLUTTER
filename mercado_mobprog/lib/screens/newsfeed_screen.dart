@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 // The newsfeed: a dynamic list of ten posts for Lab 2A.
 // Every post has its own author, date, text, and like count.
@@ -16,7 +16,9 @@ class Post {
     this.comments = 42,
     this.shares = 5,
     this.avatarAsset,
+    this.avatarNetworkUrl,
     this.imageAsset,
+    this.imageUrl,
   });
 
   final String authorName;
@@ -26,7 +28,9 @@ class Post {
   final int comments;
   final int shares;
   final String? avatarAsset;
+  final String? avatarNetworkUrl;
   final String? imageAsset;
+  final String? imageUrl;
 }
 
 class NewsFeedScreen extends StatefulWidget {
@@ -125,7 +129,8 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       comments: 31,
       shares: 5,
       avatarAsset: 'assets/images/sofiya.png',
-      imageAsset: 'assets/images/post_image.png',
+      avatarNetworkUrl: 'https://picsum.photos/id/64/200/200',
+      imageUrl: 'https://picsum.photos/id/1025/600/400',
     ),
     Post(
       authorName: 'Mia Navarro',
@@ -150,7 +155,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
-        return NewsFeedCard(
+        return PostCard(
           authorName: post.authorName,
           date: post.date,
           text: post.text,
@@ -158,7 +163,9 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
           comments: post.comments,
           shares: post.shares,
           avatarAsset: post.avatarAsset,
+          avatarNetworkUrl: post.avatarNetworkUrl,
           imageAsset: post.imageAsset,
+          imageUrl: post.imageUrl,
           onLike: () => _likePost(index),
         );
       },
