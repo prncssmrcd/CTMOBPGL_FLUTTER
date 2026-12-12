@@ -19,23 +19,24 @@ dynamic lists, optional images, and bottom-tab navigation.
 ## Project structure
 
 ```text
-mercado_mobprog/
-├── android/
-├── assets/
-├── lib/
-│   ├── screens/
-│   ├── widgets/
-│   ├── constants.dart
-│   └── main.dart
-├── test/
+repository-root/
 ├── README.md
-├── pubspec.yaml
-└── analysis_options.yaml
+└── mercado_mobprog/
+    ├── android/
+    ├── assets/
+    ├── lib/
+    │   ├── screens/
+    │   ├── widgets/
+    │   ├── constants.dart
+    │   └── main.dart
+    ├── test/
+    ├── pubspec.yaml
+    └── analysis_options.yaml
 ```
 
 ## Lab Activity 1A discussion
 
-Each post has a nullable `imageAsset`. `NewsFeedCard` uses a Dart collection
+Each post has nullable asset and network image values. `PostCard` uses a Dart collection
 `if` to display `Image.asset` only when that value is not null. Posts without
 images therefore do not create an empty image area. The `errorBuilder` shows a
 placeholder if an image file cannot load. Like, Comment, and Share are reusable
@@ -50,11 +51,31 @@ to update. The main challenges were keeping repeated layouts consistent and
 supporting posts with and without images. Reusable widgets and centralized
 design tokens in `constants.dart` solved these issues.
 
+## Lab Activity 3A discussion
+
+The Profile screen reuses the same `PostCard` component used by the newsfeed,
+so profile posts and feed posts share one layout and behavior. The
+`CustomButton` widget provides elevated, outlined, and text button styles,
+while `CustomInformation` is reused for notification information and About-tab
+items.
+
+`AdaptiveImage` accepts an asset path or a network URL. It checks for empty
+values and uses a fallback icon, while `errorBuilder` handles missing or
+unavailable images. This lets the feed, notifications, profile header, and
+photo grid share the same image behavior.
+
+The Profile screen contains Posts, About, and Photos tabs. The Photos tab uses
+`GridView.builder`, and the About tab uses reusable information cards. The main
+challenge was integrating tabbed content with the existing bottom navigation
+without duplicating post layouts. `NestedScrollView`, `TabBarView`, and shared
+widgets keep the profile screen organized and reusable.
+
 ## Screenshots and verification
 
 Add the required before-and-after screenshots before submitting. Verify that
 all ten posts, all twenty notifications, every navigation tab, dynamic titles,
-images, and Like behavior work on the emulator.
+images, Like behavior, and the Profile Posts/About/Photos tabs work on the
+emulator.
 
 ```bash
 flutter pub get
@@ -64,11 +85,11 @@ flutter test
 flutter build apk --debug
 ```
 
-## Lab 2A submission commands
+## Lab 3A submission commands
 
 ```bash
-git checkout -b lab_act2
+git checkout -b lab_act3
 git add .
-git commit -m "lab_act2"
-git push origin lab_act2
+git commit -m "lab_act3"
+git push origin lab_act3
 ```
