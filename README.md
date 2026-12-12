@@ -1,58 +1,74 @@
-# Laboratory Activity 1A — File Structuring
+# Mercado Connect
 
-This Flutter project is a Facebook-like feed for Laboratory Activity 1A.
+Mercado Connect is a Flutter social-media application created for Laboratory
+Activities 1A and 2A. It demonstrates reusable widgets, responsive layouts,
+dynamic lists, optional images, and bottom-tab navigation.
 
-## Before running
+## Technologies and features
 
-1. Rename the project folder to `mercado_mobprog`.
-2. The project name in `pubspec.yaml` is already `mercado_mobprog`.
-3. Post 1 is by Princess Nicole Mercado. Post 2 uses the fictional classmate
-   Sofiya Reyes; replace her with a real classmate if your instructor requires one.
-4. Replace the avatar in `lib/widgets/newsfeed_card.dart` with your profile image if you have one. The current `CircleAvatar` is a safe placeholder.
-5. Put a picture at `assets/images/post_image.png` for the classmate's post. If no picture is available, the app displays a placeholder when the image fails to load.
+- Flutter and Dart
+- `flutter_screenutil: ^5.9.3`
+- `provider: ^6.1.5`
+- Ten dynamic newsfeed posts
+- Twenty dynamic notifications
+- Conditional post images and profile avatars
+- Like, Comment, Share, and comment-input widgets
+- Dynamic AppBar titles and four navigation destinations
+- Centralized Mercado Connect color and spacing tokens
 
-## Discussion: showing an image only when a post has one
+## Project structure
 
-The `Post` model uses a nullable `String? imageAsset`. A post without an image sets
-`imageAsset` to `null`, while a post with an image receives an asset path such as
-`assets/images/post_image.png`. The `NewsFeedCard` checks that value with a Dart
-collection `if`:
-
-```dart
-if (imageAsset != null) ...[
-  Image.asset(imageAsset!),
-]
+```text
+mercado_mobprog/
+├── android/
+├── assets/
+├── lib/
+│   ├── screens/
+│   ├── widgets/
+│   ├── constants.dart
+│   └── main.dart
+├── test/
+├── README.md
+├── pubspec.yaml
+└── analysis_options.yaml
 ```
 
-Therefore, the image widget is inserted only for posts that have an asset path.
-The `errorBuilder` supplies a grey placeholder if the path is present but the
-file is missing. This prevents the whole card from crashing and still makes the
-image area visible during testing.
+## Lab Activity 1A discussion
 
-The Like, Comment, and Share controls are also reusable `_ActionButton` widgets.
-The Like button calls `onLike`, which updates the selected post's like count in
-`NewsFeedScreen`.
+Each post has a nullable `imageAsset`. `NewsFeedCard` uses a Dart collection
+`if` to display `Image.asset` only when that value is not null. Posts without
+images therefore do not create an empty image area. The `errorBuilder` shows a
+placeholder if an image file cannot load. Like, Comment, and Share are reusable
+action widgets, and the Like callback updates the selected post with `setState`.
 
-## Run and check
+## Lab Activity 2A discussion
+
+Posts and notifications are stored as data collections. `ListView.builder`
+creates the ten post cards, while `ListView.separated` creates the twenty
+notification widgets. This avoids duplicating UI code and makes the lists easy
+to update. The main challenges were keeping repeated layouts consistent and
+supporting posts with and without images. Reusable widgets and centralized
+design tokens in `constants.dart` solved these issues.
+
+## Screenshots and verification
+
+Add the required before-and-after screenshots before submitting. Verify that
+all ten posts, all twenty notifications, every navigation tab, dynamic titles,
+images, and Like behavior work on the emulator.
 
 ```bash
 flutter pub get
+dart format lib test
 flutter analyze
-flutter run
+flutter test
+flutter build apk --debug
 ```
 
-Check that the Home tab shows two posts, the second post has an image or
-placeholder, tapping Like increases its count, and Notifications opens the
-second bottom-navigation page.
-
-## Submission commands
-
-Run these from the project root after replacing all placeholders and taking the
-required screenshots:
+## Lab 2A submission commands
 
 ```bash
-git checkout -b lab_act1
+git checkout -b lab_act2
 git add .
-git commit -m "lab_act1"
-git push -u origin lab_act1
+git commit -m "lab_act2"
+git push origin lab_act2
 ```
